@@ -1,0 +1,182 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 25px;
+
+    background: linear-gradient(135deg, #050816, #101b3d);
+    transition: background 1.5s ease, color 1.5s ease;
+}
+
+/* MORNING */
+body.morning {
+    background: linear-gradient(135deg, #39264f, #e58b72);
+}
+
+/* AFTERNOON */
+body.afternoon {
+    background: linear-gradient(135deg, #063b67, #087eaa);
+}
+
+/* EVENING */
+body.evening {
+    background: linear-gradient(135deg, #321b55, #b34e72);
+}
+
+/* NIGHT */
+body.night {
+    background: linear-gradient(135deg, #020617, #10102e);
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+}
+
+.tag {
+    color: #00e5ff;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 75px);
+    color: #00e5ff;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #00e5ff;
+}
+
+.subtitle {
+    margin-top: 18px;
+    color: #d1d5db;
+    letter-spacing: 2px;
+}
+
+.clock {
+    margin-top: 50px;
+    font-size: clamp(42px, 9vw, 68px);
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #00e5ff;
+}
+
+.date {
+    margin-top: 15px;
+    color: #dbeafe;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.phase-card {
+    margin: 45px auto 0;
+    padding: 25px;
+    max-width: 430px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.12);
+}
+
+.phase-label {
+    color: #a5b4fc;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.phase-card h2 {
+    margin-top: 15px;
+    font-size: 30px;
+    color: #00e5ff;
+}
+
+.phase-card p {
+    margin-top: 10px;
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+/* FUTURISTIC ATMOSPHERE EFFECT */
+body {
+    position: relative;
+    overflow-x: hidden;
+    isolation: isolate;
+
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.40
+    ), transparent 70%);
+
+    top: -150px;
+    right: -120px;
+    z-index: -1;
+    animation: floatingGlow 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.40), transparent 70%);
+    bottom: -180px;
+    left: -120px;
+    z-index: -1;
+    animation: floatingGlow 10s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+}
+
+body.morning::before {
+    background: radial-gradient(circle, rgba(255, 190, 120, 0.3), transparent 70%);
+}
+
+body.afternoon::before {
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.25), transparent 70%);
+}
+
+body.evening::before {
+    background: radial-gradient(circle, rgba(255, 100, 160, 0.3), transparent 70%);
+}
+
+body.night::before {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+}
+
+.phase-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.phase-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.25);
+}
+
+@keyframes floatingGlow {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-35px, 30px) scale(1.2);
+    }
+}
